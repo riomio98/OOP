@@ -1,0 +1,46 @@
+class Basis {
+public:
+    int oeffentlich;
+protected:
+    int geschuetzt;
+private:
+    int privat;
+public:
+    void basis_methode() { privat = 1; }                 // (1)
+};
+
+class OeffentlichAbgeleitet : public Basis {
+public:
+    void f() {
+        oeffentlich = 1;                                 // (2)
+        geschuetzt = 2;                                  // (3)
+        privat = 3;                                      // (4)
+    }
+};
+
+class PrivatAbgeleitet : private Basis {
+public:
+    void g() { oeffentlich = 1; geschuetzt = 2; }        // (5)
+};
+
+class Enkel : public PrivatAbgeleitet {
+public:
+    void h() { oeffentlich = 1; }                        // (6)
+};
+
+class Fremd {
+public:
+    void k(Basis& b) { b.geschuetzt = 1; }               // (7)
+};
+
+int main() {
+    OeffentlichAbgeleitet oa;
+    PrivatAbgeleitet pa;
+    oa.oeffentlich = 1;                                  // (8)
+    oa.geschuetzt = 1;                                   // (9)
+    pa.oeffentlich = 1;                                  // (10)
+    Basis* b1 = &oa;                                     // (11)
+    Basis* b2 = &pa;                                     // (12)
+    pa.g();                                              // (13)
+    return 0;
+}
